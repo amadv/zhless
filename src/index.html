@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>拼音表 Pinyin chart</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="拼音表">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <header>
+    <h1>拼音表</h1>
+    <nav class="page-nav"><a href="anki.html">▸ hanzi deck</a> · <a href="vocab.html">▸ HSK vocab</a></nav>
+    <input id="filter" type="text" placeholder="type pinyin or 汉字… (ma, mǎ, ma3, 马)"
+           autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  </header>
+  <main id="app"></main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

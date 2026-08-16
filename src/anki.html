@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>汉字 Hanzi deck</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="汉字">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="anki-body">
+  <header>
+    <h1>汉字 deck</h1>
+    <nav class="page-nav"><a href="index.html">▸ 拼音表 pinyin chart</a> · <a href="vocab.html">▸ HSK vocab</a></nav>
+  </header>
+
+  <main id="app" class="anki">
+    <div class="deck-bar" id="deck-bar">
+      <label><input type="checkbox" name="level" value="1" checked> HSK 1</label>
+      <label><input type="checkbox" name="level" value="2" checked> HSK 2</label>
+      <label><input type="checkbox" name="level" value="3" checked> HSK 3</label>
+      <label><input type="checkbox" name="level" value="4" checked> HSK 4</label>
+      <label><input type="checkbox" name="level" value="5" checked> HSK 5</label>
+      <label><input type="checkbox" name="level" value="6" checked> HSK 6</label>
+      <label><input type="checkbox" name="level" value="7-9"> HSK 7-9</label>
+    </div>
+
+    <details class="options" id="options">
+      <summary>⚙ options</summary>
+      <div class="options-grid">
+        <label>new cards/day <input type="number" id="opt-new" min="0" max="9999"></label>
+        <label>max reviews/day <input type="number" id="opt-rev" min="0" max="9999"></label>
+        <label>learning steps (min) <input type="text" id="opt-learn"></label>
+        <label>relearning steps (min) <input type="text" id="opt-relearn"></label>
+        <label>target retention % <input type="number" id="opt-retention" min="70" max="99"></label>
+        <label>day rollover hour <input type="number" id="opt-rollover" min="0" max="23"></label>
+      </div>
+      <div class="options-actions">
+        <button id="opt-save" class="opt-btn">save</button>
+        <button id="opt-reset" class="opt-btn">reset to defaults</button>
+      </div>
+    </details>
+
+    <p class="streak" id="streak"></p>
+    <p class="stats" id="stats"></p>
+    <button id="undo" class="undo-btn" hidden>↩ undo</button>
+
+    <section class="card-stage" id="stage">
+      <div class="card" id="card" role="button" tabindex="0"
+           aria-label="flip card">
+        <span class="card-script" id="card-script"></span>
+        <span class="card-face" id="card-front"></span>
+        <span class="card-reading" id="card-reading"></span>
+      </div>
+
+      <div class="prompt-hint" id="hint">tap the card or press Space to flip</div>
+
+      <div class="grade-buttons" id="grades" hidden>
+        <button class="grade again" data-grade="again">
+          <span>Again</span><small id="iv-again"></small>
+        </button>
+        <button class="grade hard" data-grade="hard">
+          <span>Hard</span><small id="iv-hard"></small>
+        </button>
+        <button class="grade good" data-grade="good">
+          <span>Good</span><small id="iv-good"></small>
+        </button>
+        <button class="grade easy" data-grade="easy">
+          <span>Easy</span><small id="iv-easy"></small>
+        </button>
+      </div>
+    </section>
+
+    <section class="done" id="done" hidden></section>
+  </main>
+
+  <footer class="app-footer">
+    <button id="reset" class="reset-btn">reset progress</button>
+    <p class="credit">vocab from official HSK 3.0 word list + CC-CEDICT · CC BY-SA 4.0</p>
+  </footer>
+
+  <script type="module" src="anki.js"></script>
+</body>
+</html>
